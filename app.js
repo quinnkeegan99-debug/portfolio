@@ -10,7 +10,7 @@ var PROJ = [
   ['Rear Knuckle Design', 'mech design · kinematics · CAD', 'Designed the rear upright/knuckle for the Baja car, balancing weight, strength and suspension geometry for competition.', []],
   ['Robot Scoring Arm', 'FTC robotics · Build Captain', 'The robot\'s main scoring mechanism: a Viper slide reaching 97.6 cm, with a worm gear to manage arm weight and stop backdrive.', []],
   ['Robot Climbing System', 'structural design · FTC robotics', 'A two-arm pivot climber that lifts the whole robot onto a rung 20 inches off the ground, load-tested for competition.', []],
-  ['Rundle Robotics Program', 'leadership · program management', 'When our coach left and the program faced shutdown, I organised a student presentation to the school board, secured funding and rebuilt team operations from scratch.', []]
+  ['Rundle Robotics Program', 'leadership · program management', 'When our coach left and the program faced shutdown, I organized a student presentation to the school board, secured funding and rebuilt team operations from scratch.', []]
 ];
 
 var PHOTOS = [
@@ -64,7 +64,7 @@ var OUT = {
     [{ text: '> CiTR 101.9 FM: citr.ca ↗', style: 'color:#DEDEDE;margin-left:4px;padding-left:14px;border-left:1px dashed #5A5A5A', href: 'https://www.citr.ca/' }],
     sect('BEYOND', 'Beyond my extracurriculars, I love music, having played saxophone for nearly a decade as well as recently beginning to play bass with a band. I love large programmes and challenges that matter to people, whether the medium is music or a machine.')
   ),
-  contact: [{ text: 'email     ' + EMAIL, style: DIM, href: 'mailto:' + EMAIL }, { text: 'linkedin  linkedin.com/in/keegan-quinn', style: DIM, href: 'https://linkedin.com/in/keegan-quinn' }]
+  contact: [{ text: 'email     ' + EMAIL, style: DIM, href: 'mailto:' + EMAIL }, { text: 'linkedin  www.linkedin.com/in/keeganquinn07', style: DIM, href: 'www.linkedin.com/in/keeganquinn07' }]
 };
 
 var IGEN = {
