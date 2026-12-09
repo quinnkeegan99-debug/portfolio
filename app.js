@@ -17,6 +17,7 @@ var PHOTOS = [
   ['assets/album-01-oregon-2026.jpg', 'with the suspension sub-team at Baja SAE Oregon 2026'],
   ['assets/album-02-mochi-test-day.jpg', 'refuelling Mochi, our car, on a test day'],
   ['assets/album-03-tech-inspection.jpg', 'walking the team out to tech inspection'],
+  ['assets/album-11-science-world.jpg', 'me and my girlfriend at Science World'],
   ['assets/album-04-grad-bass.jpg', 'playing bass at grad'],
   ['assets/album-05-foo-fighters.jpg', 'with friends at Foo Fighters'],
   ['assets/album-06-farm-truck.jpg', 'helping with a big truck at my buddy\'s farm'],
