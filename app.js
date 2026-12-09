@@ -41,9 +41,8 @@ function job(org, when, role, bullets) {
 
 var OUT = {
   help: ['commands: ls  open <n>  exp  about  photos  globe  whoami  contact  resume  clear', { text: '(psst — not every command is listed here)', style: 'color:#6A6A6A;font-style:italic' }],
-  secret: ['you found the secret list:', '  vroom              take Roxxane for a lap', '  sudo hire keegan   you know what this does', '  coffee             fuel check', '  sax                warm-up scales', '  radio              tune in', '  ls -a              show hidden files', '  exit               try it', 'also try hovering over every letter of my name.', { text: '(there might be one or two more. good luck.)', style: 'color:#6A6A6A;font-style:italic' }],
+  secret: ['you found the secret list:', '  vroom              take Roxxane for a lap', '  sudo hire keegan   you know what this does', '  coffee             fuel check', '  sax                warm-up scales', '  radio              tune in to CiTR, for real', '  ls -a              show hidden files', '  exit               try it', 'also try hovering over every letter of my name.', { text: '(there might be one or two more. good luck.)', style: 'color:#6A6A6A;font-style:italic' }],
   sax: ['♪ ♫ ♪  tuning up ........ concert Bb', '♫ ♪ ♫  nearly a decade of reps, now moonlighting on bass.', 'the band says hi.'],
-  radio: ['tuning ........ 101.9 FM', 'you\'re listening to CiTR, UBC campus radio.', 'where I practise explaining technical things to people who did not ask.'],
   mochi: ['    ____', '  _/__|_\\___    mochi says hi.', "  '-(o)---(o)-'   last seen: covered in mud, happy."],
   ping: ['pong.'],
   hello: ['hey! thanks for stopping by. try "help" to look around.'],
@@ -62,6 +61,7 @@ var OUT = {
     sect('WHO I AM', 'I am an Integrated Engineering student at UBC, as well as the Race Director and a Suspension Team Member at UBC Baja. I am a committed problem solver who enjoys tackling large-scale issues and working across disciplines to achieve goals. I have worked on a wide array of projects, drawing on a background in multiple fields, and am looking to keep learning.'),
     sect('FIVE COUNTRIES · ONE LIFE', 'As a person, I have always tried my best to prioritise being a well-rounded individual, making sure that I am not only strong in a single metric but rather across a broad scope. It is a value I have picked up and maintained throughout my stops in many different countries, from learning how to play sports competitively in Houston, to learning new languages in Indonesia, all the way to learning how to solve problems in Qatar, and finally how to lead and build from the ground up in Calgary.'),
     sect('AT UBC', 'Now, here at UBC, I am trying my best to continue that streak. Once I arrived at school, I fell in love with the team at UBC Baja, a group who are so very dedicated as well as kind, where I have expanded my engineering skill set. At CITR, our campus radio station, I have improved my skills in communicating technical issues to a wide range of audiences, as well as managing large-scale programmes.'),
+    [{ text: '> CiTR 101.9 FM: citr.ca ↗', style: 'color:#DEDEDE;margin-left:4px;padding-left:14px;border-left:1px dashed #5A5A5A', href: 'https://www.citr.ca/' }],
     sect('BEYOND', 'Beyond my extracurriculars, I love music, having played saxophone for nearly a decade as well as recently beginning to play bass with a band. I love large programmes and challenges that matter to people, whether the medium is music or a machine.')
   ),
   contact: [{ text: 'email     ' + EMAIL, style: DIM, href: 'mailto:' + EMAIL }, { text: 'linkedin  linkedin.com/in/keegan-quinn', style: DIM, href: 'https://linkedin.com/in/keegan-quinn' }]
@@ -131,6 +131,8 @@ function run(raw) {
   if (key === 'vroom' || key === 'baja') { S.carAt = Date.now(); return say(['starting engine ........ ok', 'Roxxane is on track — UBC Baja SAE'], raw); }
   if (raw === 'sudo hire keegan' || raw === 'sudo hire me') return say(['[sudo] password for recruiter: ********', 'access granted.', 'drafting offer letter ............ done', { text: 'just kidding — but let\'s talk: ' + EMAIL, style: 'color:#fff;font-weight:700;white-space:pre-wrap', href: 'mailto:' + EMAIL }], raw);
   if (key === 'sudo') return say(['nice try. you need to say what you want: sudo hire keegan'], raw);
+  if (raw === 'radio off' || raw === 'radio stop' || key === 'stop') { radioOff(); return say(['radio off. thanks for listening.'], raw); }
+  if (key === 'radio' || key === 'citr') { radioOn(); return say(['tuning ........ 101.9 FM', 'you\'re listening to CiTR, UBC campus radio — live.', 'where I practise explaining technical things to people who did not ask.', { text: '♪ streaming now', style: 'color:#fff;font-weight:700', act: 'radio off', btn: 'stop ■' }, { text: 'more at citr.ca ↗', style: 'color:#A8A8A8', href: 'https://www.citr.ca/' }], raw); }
   if (raw === 'ls -a' || raw === 'ls -la') return say(['.  ..  .roxxane_build_notes  .mochi_mud_samples  .sax_reeds  .secret', { text: 'psst: type "secret"', style: 'color:#6A6A6A;font-style:italic' }], raw);
   if (raw.indexOf('rm ') === 0) return say(['rm: permission denied.', 'nothing gets deleted here. the knuckle took too long to design.'], raw);
   if (key === 'exit' || key === 'quit') { say(['logout', 'see you around.'], raw); setTimeout(function () { S.closed = true; applyTerm(); }, 1400); return; }
@@ -152,6 +154,7 @@ var lastSig = '';
 function lineHTML(l) {
   var t = esc(l.text);
   if (l.href) t = '<a href="' + esc(l.href) + '" target="_blank" rel="noopener" style="color:inherit">' + t + '</a>';
+  if (l.act) t += '<button class="obtn" data-act="' + esc(l.act) + '">' + esc(l.btn) + '</button>';
   if (l.openN) t += '<button class="obtn" data-open="' + l.openN + '" aria-label="Open project 0' + l.openN + '">open ↗</button>';
   return '<div style="' + esc(l.style || '') + '">' + t + '</div>';
 }
@@ -173,7 +176,33 @@ function renderLog(force) {
   log.innerHTML = h;
   if (moved || atBottom) log.scrollTop = log.scrollHeight;
 }
-log.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) run('open ' + b.dataset.open); });
+log.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-open]'); if (b) return run('open ' + b.dataset.open);
+  var a = e.target.closest('[data-act]'); if (a) run(a.dataset.act);
+});
+
+/* CiTR live radio */
+var STREAMS = ['https://live.citr.ca/live.mp3', 'https://live.citr.ca/stream.mp3'];
+var radioAudio = null, radioOnAir = false;
+function radioOn() {
+  if (!radioAudio) {
+    radioAudio = new Audio(); radioAudio.preload = 'none'; radioAudio.dataset.i = 0;
+    radioAudio.addEventListener('error', function () {
+      if (!radioOnAir) return;
+      var i = +radioAudio.dataset.i + 1;
+      if (i < STREAMS.length) { radioAudio.dataset.i = i; radioAudio.src = STREAMS[i]; radioAudio.play().catch(function () {}); }
+      else { radioOnAir = false; applyTerm(); say(['the stream isn\'t answering right now — try citr.ca']); }
+    });
+  }
+  radioOnAir = true; radioAudio.dataset.i = 0; radioAudio.src = STREAMS[0];
+  radioAudio.play().catch(function (err) {
+    if (!radioOnAir) return;
+    radioOnAir = false; applyTerm();
+    say([err && err.name === 'NotAllowedError' ? 'your browser blocked the audio — tap "> radio" to try again.' : 'the stream isn\'t answering right now — try citr.ca']);
+  });
+  applyTerm();
+}
+function radioOff() { radioOnAir = false; if (radioAudio) { radioAudio.pause(); radioAudio.removeAttribute('src'); radioAudio.load(); } applyTerm(); }
 
 function applyTerm() {
   term.hidden = S.closed; dock.hidden = !S.closed;
@@ -186,7 +215,7 @@ function applyTerm() {
     if (S.size) { term.style.width = S.size.w + 'px'; term.style.height = S.min ? '' : S.size.h + 'px'; }
   } else { term.style.left = term.style.top = term.style.right = term.style.bottom = term.style.width = term.style.height = ''; }
   var st = typeof S.doc === 'number' ? 'viewing 0' + (S.doc + 1) : 'idle';
-  $('status').textContent = st;
+  $('status').textContent = st + (radioOnAir ? ' · ♪ CiTR live' : '');
 }
 $('minBtn').addEventListener('click', function () { S.min = !S.min; applyTerm(); });
 $('closeBtn').addEventListener('click', function () { S.closed = true; applyTerm(); });
