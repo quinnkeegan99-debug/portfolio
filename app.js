@@ -10,14 +10,14 @@ var PROJ = [
   ['Rear Knuckle Design', 'mech design · kinematics · CAD', 'Designed the rear upright/knuckle for the Baja car, balancing weight, strength and suspension geometry for competition.', []],
   ['Robot Scoring Arm', 'FTC robotics · Build Captain', 'The robot\'s main scoring mechanism: a Viper slide reaching 97.6 cm, with a worm gear to manage arm weight and stop backdrive.', []],
   ['Robot Climbing System', 'structural design · FTC robotics', 'A two-arm pivot climber that lifts the whole robot onto a rung 20 inches off the ground, load-tested for competition.', []],
-  ['Rundle Robotics Program', 'leadership · program management', 'When our coach left and the program faced shutdown, I organized a student presentation to the school board, secured funding and rebuilt team operations from scratch.', []]
+  ['Rundle Robotics Program', 'leadership · program management', 'When our coach left and the program faced shutdown, I organised a student presentation to the school board, secured funding and rebuilt team operations from scratch.', []]
 ];
 
 var PHOTOS = [
   ['assets/album-01-oregon-2026.jpg', 'with the suspension sub-team at Baja SAE Oregon 2026'],
   ['assets/album-02-mochi-test-day.jpg', 'refuelling Mochi, our car, on a test day'],
   ['assets/album-03-tech-inspection.jpg', 'walking the team out to tech inspection'],
-  ['assets/album-11-science-world.jpg', 'my girlfriend and I at Science World'],
+  ['assets/album-11-science-world.jpg', 'me and my girlfriend at Science World'],
   ['assets/album-04-grad-bass.jpg', 'playing bass at grad'],
   ['assets/album-05-foo-fighters.jpg', 'with friends at Foo Fighters'],
   ['assets/album-06-farm-truck.jpg', 'helping with a big truck at my buddy\'s farm'],
@@ -64,7 +64,7 @@ var OUT = {
     [{ text: '> CiTR 101.9 FM: citr.ca ↗', style: 'color:#DEDEDE;margin-left:4px;padding-left:14px;border-left:1px dashed #5A5A5A', href: 'https://www.citr.ca/' }],
     sect('BEYOND', 'Beyond my extracurriculars, I love music, having played saxophone for nearly a decade as well as recently beginning to play bass with a band. I love large programmes and challenges that matter to people, whether the medium is music or a machine.')
   ),
-  contact: [{ text: 'email     ' + EMAIL, style: DIM, href: 'mailto:' + EMAIL }, { text: 'linkedin  www.linkedin.com/in/keeganquinn07', style: DIM, href: 'www.linkedin.com/in/keeganquinn07' }]
+  contact: [{ text: 'email     ' + EMAIL, style: DIM, href: 'mailto:' + EMAIL }, { text: 'linkedin  linkedin.com/in/keeganquinn07', style: DIM, href: 'https://www.linkedin.com/in/keeganquinn07' }]
 };
 
 var IGEN = {
