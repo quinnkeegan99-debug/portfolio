@@ -6,6 +6,7 @@ A plain static site with no build step: `index.html`, `style.css`, `app.js` and 
 Open `index.html` in a browser, or for the closest match to the live site run
 `python3 -m http.server` in this folder and visit http://localhost:8000.
 
+
 ## Put it on GitHub Pages
 1. On github.com, create a new public repository (for example `portfolio`).
 2. Choose **Add file → Upload files**, and drag in everything in this folder (`index.html`, `style.css`, `app.js`, `README.md` and the `assets` folder). Commit.
