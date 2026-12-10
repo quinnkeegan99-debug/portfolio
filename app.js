@@ -6,11 +6,57 @@ var EMAIL = 'quinnkeegan99@gmail.com';
 var RESUME = 'assets/Keegan_Quinn_Resume.pdf';
 
 var PROJ = [
-  ['Electronic Suspension Cover', 'CAD · 3D printing · mech design', 'Water-tight PLA enclosure for the Baja car\'s electronic suspension and gear mechanism. RTV sealing, an O-ring lid on 4 bolts and M3 heat inserts: built to survive mud and snow while keeping everything inside easy to reach.', ['assets/esc-1.jpg', 'assets/esc-2.jpg', 'assets/esc-3.jpg']],
-  ['Rear Knuckle Design', 'mech design · kinematics · CAD', 'Designed the rear upright/knuckle for the Baja car, balancing weight, strength and suspension geometry for competition.', []],
-  ['Robot Scoring Arm', 'FTC robotics · Build Captain', 'The robot\'s main scoring mechanism: a Viper slide reaching 97.6 cm, with a worm gear to manage arm weight and stop backdrive.', []],
-  ['Robot Climbing System', 'structural design · FTC robotics', 'A two-arm pivot climber that lifts the whole robot onto a rung 20 inches off the ground, load-tested for competition.', []],
-  ['Rundle Robotics Program', 'leadership · program management', 'When our coach left and the program faced shutdown, I organised a student presentation to the school board, secured funding and rebuilt team operations from scratch.', []]
+  { name: 'Rear Knuckle Design', tags: 'UBC Baja SAE · SolidWorks · Ansys FEA', status: 'In progress',
+    summary: 'An ongoing project: the rear knuckle for Roxanne, UBC Baja\'s car for the 2027 Arizona competition. It ties the hub, trailing arm and toe link together, and the goal was to make it as light as possible while still surviving the hits of off-road racing.',
+    stats: [['Status', 'In progress · Design Review 1 passed Nov 2026'], ['Material', 'CNC-machined aluminium'], ['Peak design load', '1,965 lbf'], ['Tools', 'SolidWorks · Ansys']],
+    sections: [
+      ['Interfaces', 'The hub spins on two bearings inside the knuckle: it slides in until its shoulder seats against the inboard bearing, and a spiral retaining ring locks the outboard one. The toe link attaches through a rod end on a 3/8-24 Grade 8 bolt into a HeliCoil insert, so toe stays adjustable. The trailing arm and radius rods connect through two ears, each carrying an SKF GE 12 C spherical plain bearing on a single through-bolt.'],
+      ['Load cases', 'I sized the part around three worst cases, each checked by hand calculation and then FEA: a lateral hit to the front of the tire while sliding into a rock, car or barrier (2.25× the weight of car and driver, about 1,474 lbf); an inline hit when the wheel is stopped dead by a rock, rut or log (3×, about 1,965 lbf); and a vertical hit when landing a jump at full droop or full compression (3×, about 1,965 lbf).'],
+      ['What the analysis showed', 'The FEA came back with large factors of safety across the body, which points the next round at weight savings. Detailed checks on the critical features found the tightest margins at the trailing-arm ears (bearing static rating, tension across the hole and shear-out, with safety factors of roughly 1.4 to 2.6) and the toe-link bolt in bending (about 1.3). Swapping to a GEH 12 C bearing would lift the ear-bearing margin from 1.8 to 2.85.'],
+      ['Compared with the last knuckle', 'The previous rear knuckle was 7075 aluminium, machined overseas, with HeliCoils for the toe link and spacers on the trailing arm for the radius rods. This design adapts to the new suspension geometry and is aimed squarely at cutting weight.'],
+      ['Also on this part: an IMU mount', 'To collect suspension data, I worked an IMU mount into the design: a modified aluminium spacer above the knuckle replaces a standard one and carries a 3D-printed housing for a BMI088 IMU. The spacer stays aluminium because the clamping load runs straight through it.'],
+      ['What\'s next', 'The design is still in progress. Next I\'m taking material out where the safety factors allow, get an accurate machining quote, and balance cost against weight savings before the next design review.']
+    ],
+    imgs: [['assets/knuckle-render.jpg', 'The rear knuckle in SolidWorks'], ['assets/knuckle-section.jpg', 'Section view: hub bearings and retaining ring'], ['assets/knuckle-side.jpg', 'Side profile with the trailing-arm ears and toe-link mount'], ['assets/knuckle-fea-stress.jpg', 'Ansys FEA: stress under the inline load case'], ['assets/knuckle-fea-fos.jpg', 'Ansys FEA: safety factor under the lateral load case'], ['assets/knuckle-imu-mount.jpg', 'The IMU mount on the knuckle assembly']] },
+  { name: 'Electronic Suspension Cover', tags: 'UBC Baja SAE · CAD · 3D printing',
+    summary: 'A watertight, 3D-printed enclosure that protects the electronics and gears of the Baja car\'s electronic suspension from mud, water and snow, without making them hard to service in the pits.',
+    stats: [['Team', 'UBC Baja SAE'], ['Material', 'PLA, 3D printed'], ['Sealing', 'O-ring · RTV · grommets'], ['Access', '4 bolts into M3 heat-set inserts']],
+    sections: [
+      ['The problem', 'The electronic suspension hardware sits low on an off-road car, right where mud, water and snow get thrown. It needed real sealing, but it also had to come apart quickly whenever something needed fixing between runs.'],
+      ['The design', 'I designed a PLA enclosure with an O-ring-sealed lid held down by four bolts. The bolts thread into M3 heat-set inserts, so the lid can come off again and again without stripping plastic threads. Wire grommets let the cables pass through without opening a leak path, and the seams are finished with RTV sealant.'],
+      ['The result', 'A sealed housing that keeps the electronics and gear mechanism protected in the dirt, and opens with four bolts when the team needs to get inside.']
+    ],
+    imgs: ['assets/esc-1.jpg', 'assets/esc-2.jpg', 'assets/esc-3.jpg'] },
+  { name: 'Robot Scoring Arm', tags: 'FTC robotics · Build Captain',
+    summary: 'The robot\'s main scoring mechanism, which I designed and built as Build Captain of Rundle Robotics: a long-reach linear slide on a pivoting arm that could score consistently at height.',
+    stats: [['Role', 'Build Captain'], ['Reach', '97.6 cm extension'], ['Drive', 'Worm-geared arm pivot'], ['Season result', '1st at regional qualifier']],
+    sections: [
+      ['The problem', 'Scoring meant reaching a long way out and up, and holding that position steadily. An arm carrying a fully extended slide puts a large load on its pivot, and a normal gearbox would let that weight drive the arm back down.'],
+      ['The design', 'I paired a Viper linear slide, extending to 97.6 cm, with a worm-gear drive at the arm pivot. Worm gears resist being back-driven, so the arm holds its angle under the weight of the extended slide instead of sagging, and the motor isn\'t fighting gravity to stay in place.'],
+      ['My role', 'As Build Captain I led the design and manufacturing of the mechanism, from concept through building and tuning it for competition.'],
+      ['The result', 'A mechanism the team could rely on to score consistently, and part of the robot that took first place at our regional qualifier.']
+    ],
+    imgs: [] },
+  { name: 'Robot Climbing System', tags: 'FTC robotics · structural design',
+    summary: 'A two-arm pivot climber that lifts the entire robot onto a rung 20 inches off the ground for end-game points.',
+    stats: [['Role', 'Led the mechanism'], ['Lift', 'Full robot to a 20 in rung'], ['Layout', 'Two-arm pivot'], ['Season result', '1st at regional qualifier']],
+    sections: [
+      ['The problem', 'The end game asked the robot to hang from a rung 20 inches up: the whole robot\'s weight carried through one mechanism, deployed reliably at the end of a match.'],
+      ['The design', 'I led a two-arm pivot design. Using two arms spreads the robot\'s weight across both sides and keeps it level as it lifts, and the pivot gives a simple, repeatable motion from stowed to hanging.'],
+      ['Testing', 'We load-tested the climber before competition so we could trust it with the full weight of the robot on match day.'],
+      ['The result', 'A climb we could count on, which helped us secure first place at our regional qualifier.']
+    ],
+    imgs: [] },
+  { name: 'Rundle Robotics Program', tags: 'leadership · program management',
+    summary: 'When our coach left and the robotics program at my school was about to shut down, I led the students who fought to keep it alive, and we saved it.',
+    stats: [['Role', 'Student lead, later Build Captain'], ['Challenge', 'Program facing shutdown'], ['Outcome', 'Funding secured, team rebuilt'], ['Final season', '1st at regional qualifier']],
+    sections: [
+      ['The situation', 'Rundle Robotics lost its coach, and without an adult lead the program was set to be shut down. For a lot of us it was the main place to learn hands-on engineering.'],
+      ['What I did', 'I organised a group of students and led a presentation to the school board making the case for the program. Once it was approved, we secured funding and rebuilt the team\'s operations from scratch.'],
+      ['What came next', 'In my final season I served as Build Captain, designing the robot\'s scoring and climbing systems, and the team placed first at our regional qualifier.'],
+      ['What I took from it', 'How to make a case to the people who decide, and how to rebuild a team\'s structure when there isn\'t one. It\'s the same kind of work I do now as Race Director at UBC Baja.']
+    ],
+    imgs: [] }
 ];
 
 var PHOTOS = [
@@ -50,22 +96,22 @@ var OUT = {
   hi: ['hey! thanks for stopping by. try "help" to look around.'],
   pwd: ['/home/keegan/vancouver'],
   coffee: ['brewing ........ error 418: I\'m a teapot.', 'try the UBC Baja shop instead — the coffee there is a load case of its own.'],
-  ls: [lsRow(1, 'Electronic Suspension Cover   CAD · 3D printing'), lsRow(2, 'Rear Knuckle Design           mech design · kinematics'), lsRow(3, 'Robot Scoring Arm             FTC robotics'), lsRow(4, 'Robot Climbing System         structural design'), lsRow(5, 'Rundle Robotics Program       leadership'), '> tap open, or type "open <n>"'],
+  ls: [lsRow(1, 'Rear Knuckle Design           FEA · in progress'), lsRow(2, 'Electronic Suspension Cover   CAD · 3D printing'), lsRow(3, 'Robot Scoring Arm             FTC robotics'), lsRow(4, 'Robot Climbing System         structural design'), lsRow(5, 'Rundle Robotics Program       leadership'), '> tap open, or type "open <n>"'],
   whoami: ['Keegan Quinn — Integrated Engineering @ UBC', 'Race Director & Suspension Team Member, UBC Baja SAE'],
-  exp: [].concat(
-    job('UBC BAJA SAE', 'SEPT 2025 – NOW', 'Race Director & Suspension Team Member · Vancouver', ['Plan and lead vehicle testing and race-day operations against 75+ international collegiate teams at Baja SAE Oregon', 'Collect and analyze shock potentiometer data to evaluate suspension travel and performance', 'Design suspension components in SolidWorks and support fabrication and testing', 'Make real-time strategy and safety calls under time pressure']),
-    job('GRAN TIERRA ENERGY', 'MAY – AUG 2026', 'Summer Operator', ['Analyzed real-time VT SCADA and SAM dynamometer data to optimize plunger-lift gas wells, pumpjacks and ESP wells', 'Developed a standardized wellsite and facility inspection process, reducing operator workload', 'Linked the Calgary technical team and field personnel; troubleshot wells and instrumentation in a sour environment']),
-    job('MNP COMMUNITY & SPORT CENTRE', 'JUN 2024 – SEPT 2025', 'Lifeguard & Swim Instructor · Calgary', ['Supervised pool activities, enforced safety protocols and taught swim lessons to all ages', 'Adapted teaching to different skill levels to build confidence in the water'])
-  ),
-  about: [].concat(
-    sect('WHO I AM', 'I am an Integrated Engineering student at UBC, as well as the Race Director and a Suspension Team Member at UBC Baja. I am a committed problem solver who enjoys tackling large-scale issues and working across disciplines to achieve goals. I have worked on a wide array of projects, drawing on a background in multiple fields, and am looking to keep learning.'),
-    sect('FIVE COUNTRIES · ONE LIFE', 'As a person, I have always tried my best to prioritise being a well-rounded individual, making sure that I am not only strong in a single metric but rather across a broad scope. It is a value I have picked up and maintained throughout my stops in many different countries, from learning how to play sports competitively in Houston, to learning new languages in Indonesia, all the way to learning how to solve problems in Qatar, and finally how to lead and build from the ground up in Calgary.'),
-    sect('AT UBC', 'Now, here at UBC, I am trying my best to continue that streak. Once I arrived at school, I fell in love with the team at UBC Baja, a group who are so very dedicated as well as kind, where I have expanded my engineering skill set. At CITR, our campus radio station, I have improved my skills in communicating technical issues to a wide range of audiences, as well as managing large-scale programmes.'),
-    [{ text: '> CiTR 101.9 FM: citr.ca ↗', style: 'color:#DEDEDE;margin-left:4px;padding-left:14px;border-left:1px dashed #5A5A5A', href: 'https://www.citr.ca/' }],
-    sect('BEYOND', 'Beyond my extracurriculars, I love music, having played saxophone for nearly a decade as well as recently beginning to play bass with a band. I love large programmes and challenges that matter to people, whether the medium is music or a machine.')
-  ),
   contact: [{ text: 'email     ' + EMAIL, style: DIM, href: 'mailto:' + EMAIL }, { text: 'linkedin  linkedin.com/in/keeganquinn07', style: DIM, href: 'https://www.linkedin.com/in/keeganquinn07' }]
 };
+
+var JOBS = [
+  ['UBC Baja SAE', 'Sept 2025 – Present', 'Race Director & Suspension Team Member · Vancouver', ['Plan and lead vehicle testing and race-day operations, coordinating drivers, pit crew, and technical leads through dynamic events and endurance races against 75+ international collegiate teams at Baja SAE Oregon.', 'Collect and analyze shock potentiometer data during vehicle testing to evaluate suspension travel and performance.', 'Design suspension components in SolidWorks and support fabrication and testing of the off-road race vehicle.', 'Make real-time strategy and safety calls under time pressure, weighing vehicle reliability, driver capability and track conditions.']],
+  ['Gran Tierra Energy', 'May – Aug 2026', 'Summer Operator · Rimbey, AB', ['Acquired and analyzed real-time field data through VT SCADA and SAM dynamometer systems to diagnose and optimize plunger-lift gas wells, pumpjacks and ESP wells.', 'Developed a standardized wellsite and facility inspection process, improving consistency of safety checks while reducing operator workload.', 'Served as the link between the Calgary technical team and field personnel, troubleshooting wells, facilities and instrumentation in a sour environment.']],
+  ['MNP Community & Sport Centre', 'Jun 2024 – Sept 2025', 'Lifeguard & Swim Instructor · Calgary', ['Supervised pool activities, enforced safety protocols and taught swim lessons to all ages in a safety-critical role.', 'Adapted teaching to different skill levels to build confidence and comfort in the water.']]
+];
+var ABOUT = [
+  ['Who I am', 'I am an Integrated Engineering student at UBC, as well as the Race Director and a Suspension Team Member at UBC Baja. I am a committed problem solver who enjoys tackling large-scale issues and working across disciplines to achieve goals. I have worked on a wide array of projects, drawing on a background in multiple fields, and am looking to keep learning.'],
+  ['Five countries · one life', 'As a person, I have always tried my best to prioritise being a well-rounded individual, making sure that I am not only strong in a single metric but rather across a broad scope. It is a value I have picked up and maintained throughout my stops in many different countries, from learning how to play sports competitively in Houston, to learning new languages in Indonesia, all the way to learning how to solve problems in Qatar, and finally how to lead and build from the ground up in Calgary.'],
+  ['At UBC', 'Now, here at UBC, I am trying my best to continue that streak. Once I arrived at school, I fell in love with the team at UBC Baja, a group who are so very dedicated as well as kind, where I have expanded my engineering skill set. At CiTR, our campus radio station, I have improved my skills in communicating technical issues to a wide range of audiences, as well as managing large-scale programmes.'],
+  ['Beyond', 'Beyond my extracurriculars, I love music, having played saxophone for nearly a decade as well as recently beginning to play bass with a band. I love large programmes and challenges that matter to people, whether the medium is music or a machine.']
+];
 
 var IGEN = {
   file: 'ubc_integrated_engineering.html', kicker: 'UBC ENGINEERING · UNDERGRADUATE PROGRAM', title: 'Integrated Engineering',
@@ -139,10 +185,12 @@ function run(raw) {
   if (key === 'date') return say([new Date().toDateString().toLowerCase() + ' — a good day to hire an engineer.'], raw);
   if (key === 'cat' && parts[1] === '.secret') return say(OUT.secret, raw);
   if (key === 'cd') return say(['you can\'t leave. the terminal is too comfy.'], raw);
+  if (key === 'about') { openDoc('about'); return say(['reading about_me.txt ........ done', '> opened about_me.txt in a new window'], raw); }
+  if (key === 'exp' || key === 'experience') { openDoc('exp'); return say(['reading experience.txt ........ ' + JOBS.length + ' entries', '> opened experience.txt in a new window'], raw); }
   if (key === 'resume') { openDoc('resume'); S.dl = true; return say(['fetching resume.pdf ........ done', '> opened keegan_quinn_resume.pdf in a new window'], raw); }
   if (key === 'open') {
     var n = parseInt(parts[1], 10);
-    if (n >= 1 && n <= PROJ.length) { openDoc(n - 1); var p = PROJ[n - 1]; return say(['opening 0' + n + ' ...', p[0] + ' — ' + p[1], '> opened ' + docFile(n - 1) + ' in a new window'], raw); }
+    if (n >= 1 && n <= PROJ.length) { openDoc(n - 1); var p = PROJ[n - 1]; return say(['opening 0' + n + ' ...', p.name + ' — ' + p.tags, '> opened ' + docFile(n - 1) + ' in a new window'], raw); }
     return say(['usage: open <1-' + PROJ.length + '>'], raw);
   }
   say(OUT[key] || ['command not found: ' + key + ' — try "help"'], raw);
@@ -253,7 +301,7 @@ document.addEventListener('mouseup', function () { S.drag = null; });
 
 /* ---------- document window ---------- */
 var docEl = $('doc'), docBody = $('docBody');
-function docFile(i) { return '0' + (i + 1) + '_' + PROJ[i][0].toLowerCase().replace(/ /g, '-') + '.doc'; }
+function docFile(i) { return '0' + (i + 1) + '_' + PROJ[i].name.toLowerCase().replace(/ /g, '-') + '.doc'; }
 function openDoc(key) {
   var wasHidden = docEl.hidden;
   S.doc = key; S.front = 'doc';
@@ -274,9 +322,15 @@ function renderDoc() {
   docEl.className = 'doc' + (docEl.classList.contains('win') ? ' win' : '') + (k === 'resume' ? ' wide' : k === 'globe' ? ' mid' : k === 'album' ? ' album' : '');
   if (typeof k === 'number') {
     var p = PROJ[k]; file = docFile(k);
-    h = '<div class="kicker mono">PROJECT 0' + (k + 1) + ' · ' + esc(p[1].toUpperCase()) + '</div><h2 class="dtitle">' + esc(p[0]) + '</h2><p class="dtext">' + esc(p[2]) + '</p>';
-    if (p[3].length) h += '<div class="shots">' + p[3].map(function (src, j) { return '<img src="' + src + '" alt="' + esc(p[0]) + ', photo ' + (j + 1) + '" loading="lazy">'; }).join('') + '</div>';
-    h += '<div class="foot mono">— Keegan Quinn · <a href="mailto:' + EMAIL + '" style="color:inherit">' + EMAIL + '</a></div>';
+    h = '<div class="kicker mono">PROJECT 0' + (k + 1) + ' · ' + esc(p.tags.toUpperCase()) + (p.status ? ' <span class="pill">● ' + esc(p.status.toUpperCase()) + '</span>' : '') + '</div><h2 class="dtitle">' + esc(p.name) + '</h2><p class="dtext lead2">' + esc(p.summary) + '</p>' +
+      '<dl class="stats mono">' + p.stats.map(function (st) { return '<div><dt>' + esc(st[0]) + '</dt><dd>' + esc(st[1]) + '</dd></div>'; }).join('') + '</dl>';
+    if (p.imgs.length) h += '<div class="shots">' + p.imgs.map(function (im, j) {
+      var src = typeof im === 'string' ? im : im[0], cap = typeof im === 'string' ? '' : im[1];
+      return '<figure><a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + esc(cap || p.name + ', photo ' + (j + 1)) + '" loading="lazy"></a>' + (cap ? '<figcaption class="mono">' + esc(cap) + '</figcaption>' : '') + '</figure>';
+    }).join('') + '</div>';
+    h += p.sections.map(function (sc) { return '<section class="tsec"><div class="thead mono">+-- ' + esc(sc[0].toUpperCase()) + '</div><p class="dtext">' + esc(sc[1]) + '</p></section>'; }).join('');
+    h += '<div class="foot mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span>— Keegan Quinn · <a href="mailto:' + EMAIL + '" style="color:inherit">' + EMAIL + '</a></span>' +
+      (k < PROJ.length - 1 ? '<button class="inl" data-run="open ' + (k + 2) + '">next project →</button>' : '<button class="inl" data-run="open 1">back to project 01 →</button>') + '</div>';
   } else if (k === 'igen') {
     file = IGEN.file;
     h = '<div class="kicker mono">' + IGEN.kicker + '</div><h2 class="dtitle">' + IGEN.title + '</h2><p class="dtext">' + esc(IGEN.intro) + '</p><p class="quote">' + esc(IGEN.quote) + '</p>' +
@@ -291,6 +345,18 @@ function renderDoc() {
     h = '<div class="kicker mono" style="display:flex;justify-content:space-between"><span>PHOTO ALBUM</span><span id="pCount"></span></div>' +
       '<div class="print"><div class="photo" id="pFrame"><img id="pImg" alt=""></div><div class="cap"><button class="dbtn boxed" id="pPrev" aria-label="Previous photo">‹</button><div class="mono" id="pCap"></div><button class="dbtn boxed" id="pNext" aria-label="Next photo">›</button></div></div>' +
       '<div class="thumbs lscroll" id="pThumbs">' + PHOTOS.map(function (ph, i) { return '<button data-pi="' + i + '" aria-label="Photo ' + (i + 1) + ': ' + esc(ph[1]) + '"><img src="' + ph[0] + '" alt="" loading="lazy"></button>'; }).join('') + '</div>';
+  } else if (k === 'about') {
+    file = 'about_me.txt';
+    h = '<div class="kicker mono">ABOUT ME</div><h2 class="dtitle">Keegan Quinn</h2>' +
+      ABOUT.map(function (a) { return '<section class="tsec"><div class="thead mono">+-- ' + esc(a[0].toUpperCase()) + '</div><p class="dtext">' + esc(a[1]) + '</p>' +
+        (a[0] === 'At UBC' ? '<a class="tlink mono" href="https://www.citr.ca/" target="_blank" rel="noopener">CiTR 101.9 FM · citr.ca ↗</a>' : '') + '</section>'; }).join('') +
+      '<div class="foot mono">— try "radio" in the terminal to tune in to CiTR live</div>';
+  } else if (k === 'exp') {
+    file = 'experience.txt';
+    h = '<div class="kicker mono">EXPERIENCE</div><h2 class="dtitle">Where I\'ve worked</h2>' +
+      JOBS.map(function (j) { return '<section class="tsec"><div class="thead mono"><span>+-- ' + esc(j[0].toUpperCase()) + '</span><span class="twhen">' + esc(j[1]) + '</span></div><div class="trole">' + esc(j[2]) + '</div><ul class="tlist">' +
+        j[3].map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></section>'; }).join('') +
+      '<button class="lk mono" data-run="resume" style="align-self:flex-start;font-size:14px">open full resume →</button>';
   } else if (k === 'resume') {
     file = 'keegan_quinn_resume.pdf';
     h = $('resumeTpl').innerHTML;

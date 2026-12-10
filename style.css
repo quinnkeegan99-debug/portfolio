@@ -86,7 +86,25 @@ a{color:#0A0A0A}a:hover{color:#000}
 .quote{margin:0;padding-left:16px;border-left:3px solid #0A0A0A;line-height:1.55;color:#1A1A1A;font-size:22px;font-weight:600}
 .foot{font-size:12px;color:#5A5A58;border-top:1px solid #DCDCD8;padding-top:14px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#E0E0DC}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.shots img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#EDEDEA;border:1px solid #DCDCD8}
+.shots figcaption{font-size:11px;line-height:1.4;color:#5A5A58}
+.pill{display:inline-block;margin-left:6px;padding:2px 8px;border:1px solid #0A0A0A;color:#0A0A0A;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+
+/* text documents (about, experience) */
+.tsec{display:flex;flex-direction:column;gap:8px}
+.thead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#0A0A0A}
+.twhen{font-weight:400;color:#5A5A58;letter-spacing:0}
+.tsec .dtext,.trole,.tlist{border-left:1px dashed #B8B8B4;padding-left:16px;margin-left:4px}
+.trole{font-size:16px;font-weight:600;color:#1A1A1A}
+.tlist{margin:0;padding-left:34px;font-size:16px;line-height:1.65;color:#222;display:flex;flex-direction:column;gap:6px}
+.tlink{align-self:flex-start;margin-left:20px;font-size:13px;color:#0A0A0A}
+
+.lead2{font-size:18px;color:#1A1A1A}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;margin:0;background:#DCDCD8;border:1px solid #DCDCD8}
+.stats div{background:#FBFBF9;padding:10px 12px}
+.stats dt{font-size:11px;letter-spacing:.06em;color:#5A5A58;text-transform:uppercase}
+.stats dd{margin:4px 0 0;font-size:13px;color:#0A0A0A;font-weight:700}
 
 /* album */
 .print{background:#fff;border:1px solid #DCDCD8;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:14px 14px 0;display:flex;flex-direction:column}
